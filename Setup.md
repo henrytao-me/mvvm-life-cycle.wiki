@@ -21,6 +21,48 @@ public class TaskDetailActivity extends MVVMActivity {
     setSupportActionBar(mBinding.toolbar);
     getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     mBinding.toolbar.setNavigationOnClickListener(v -> onBackPressed());
+    ...
+  }
+}
+```
+
+## Fragment
+
+```java
+public class TasksFragment extends MVVMFragment {
+
+  private TasksFragmentBinding mBinding;
+
+  private TasksViewModel mViewModel;
+
+  @Override
+  public void onCreateView() {
+    super.onCreateView();
+    setHasOptionsMenu(true);
+    ...
+  }
+
+  @Override
+  public View onInflateView(LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    mBinding = DataBindingUtil.inflate(inflater, R.layout.tasks_fragment, container, false);
+    return mBinding.getRoot();
+  }
+
+  @Override
+  public void onInitializeViewModels() {
+    mViewModel = new TasksViewModel();
+    addViewModel(mViewModel);
+  }
+}
+```
+
+## ViewModel
+
+```java
+public class TasksViewModel extends MVVMViewModel {
+
+  public TasksViewModel() {
+    ...
   }
 }
 ```
