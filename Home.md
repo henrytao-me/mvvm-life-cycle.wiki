@@ -12,6 +12,6 @@ compile "me.henrytao:mvvm-life-cycle:<latest-version>"
 
 ## Concepts
 
-![Feature](../screenshots/mvvm-life-cycle.jpg)
+![Feature](https://github.com/henrytao-me/mvvm-life-cycle/blob/master/screenshots/mvvm-life-cycle.jpg)
 
-![Data Flow](../screenshots/mvvm-data-flow.jpg)
+![Data Flow](https://github.com/henrytao-me/mvvm-life-cycle/blob/master/screenshots/mvvm-data-flow.jpg)
