@@ -1,0 +1,32 @@
+## Register & Dispatch Event
+Event should be unique in application level. Duplicated events may cause RuntimeException `DuplicatedEventException`. 
+
+```java
+public class TaskItemViewModel extends MVVMViewModel {
+
+  public TaskItemViewModel() {
+    register(this, Event.ON_TASK_ITEM_CLICK);
+    register(this, Event.ON_ACTIVE_TASK_ITEM_CLICK);
+    register(this, Event.ON_COMPLETE_TASK_ITEM_CLICK);
+  }
+
+  public void onItemCheckedChanged(boolean isChecked) {
+    if (isChecked) {
+      dispatch(Event.ON_COMPLETE_TASK_ITEM_CLICK, mTask);
+    } else {
+      dispatch(Event.ON_ACTIVE_TASK_ITEM_CLICK, mTask);
+    }
+  }
+
+  public void onItemClick() {
+    dispatch(Event.ON_TASK_ITEM_CLICK, mTask);
+  }
+
+  public enum Event {
+    ON_TASK_ITEM_CLICK,
+
+    ON_ACTIVE_TASK_ITEM_CLICK,
+    ON_COMPLETE_TASK_ITEM_CLICK
+  }
+}
+```
