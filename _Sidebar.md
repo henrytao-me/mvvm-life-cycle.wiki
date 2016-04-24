@@ -7,6 +7,6 @@
 
 [home]: https://github.com/henrytao-me/mvvm-life-cycle/wiki
 [setup]: https://github.com/henrytao-me/mvvm-life-cycle/wiki/Setup
-[disptcher]: https://github.com/henrytao-me/mvvm-life-cycle/wiki/Communicate-between-ViewModels-using-Event-Dispatcher
+[dispatcher]: https://github.com/henrytao-me/mvvm-life-cycle/wiki/Communicate-between-ViewModels-using-Event-Dispatcher
 [adapter]: https://github.com/henrytao-me/mvvm-life-cycle/wiki/Using-RecyclerViewBindingAdapter
 [state]: https://github.com/henrytao-me/mvvm-life-cycle/wiki/Notify-View-with-ViewModel-State
