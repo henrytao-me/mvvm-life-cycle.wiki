@@ -30,3 +30,37 @@ public class TaskItemViewModel extends MVVMViewModel {
   }
 }
 ```
+
+## Subscribe to Event
+
+```java
+public class TasksViewModel extends MVVMViewModel {
+
+  public TasksViewModel() {
+  }
+
+  @Override
+  public void onCreate() {
+    super.onCreate();
+
+    manageSubscription(subscribe(TaskItemViewModel.Event.ON_TASK_ITEM_CLICK, new Event1<>(this::onTaskItemClick)),
+        UnsubscribeLifeCycle.DESTROY);
+    manageSubscription(subscribe(TaskItemViewModel.Event.ON_ACTIVE_TASK_ITEM_CLICK, new Event1<>(this::onActiveTaskItemClick)),
+        UnsubscribeLifeCycle.DESTROY);
+    manageSubscription(subscribe(TaskItemViewModel.Event.ON_COMPLETE_TASK_ITEM_CLICK, new Event1<>(this::onCompleteTaskItemClick)),
+        UnsubscribeLifeCycle.DESTROY);
+  }
+
+  protected void onActiveTaskItemClick(Task task) {
+    ...
+  }
+
+  protected void onCompleteTaskItemClick(Task task) {
+    ...  
+  }
+
+  protected void onTaskItemClick(Task task) {
+    ...
+  }
+}
+```
