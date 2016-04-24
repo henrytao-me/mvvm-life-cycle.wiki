@@ -1,6 +1,8 @@
 ## Register & Dispatch Event
 Event should be unique in application level. Duplicated events may cause RuntimeException `DuplicatedEventException`. 
 
+Noted that: You can dispatch event with up to 9 parameters. Dispatcher can cause `Class cast exception` at runtime if subscriber's parameters don't match. This is can be prevented with UnitTest. Check out: Event, Event1, Event2, Event 3... in `me.henrytao.mvvmlifecycle.event`
+
 ```java
 public class TaskItemViewModel extends MVVMViewModel {
 
